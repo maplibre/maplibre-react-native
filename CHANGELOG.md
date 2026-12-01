@@ -1,3 +1,10 @@
+## [11.5.2](https://github.com/maplibre/maplibre-react-native/compare/v11.5.1...v11.5.2) (2026-12-01)
+
+### Bug Fixes
+
+- **iOS:** prevent crash on nil values in MLRNLogModule log events ([#1730](https://github.com/maplibre/maplibre-react-native/issues/1730)) ([aa0755e](https://github.com/maplibre/maplibre-react-native/commit/aa0755eb344f3fc094abf0c9c557322e6d64348d))
+- **Layer:** accept hillshade shadow and highlight colors ([#1757](https://github.com/maplibre/maplibre-react-native/issues/1757)) ([3d15f6b](https://github.com/maplibre/maplibre-react-native/commit/3d15f6b4bd5afb2981db9fdecfc9abe1f82a3b09))
+
 ## [11.5.1](https://github.com/maplibre/maplibre-react-native/compare/v11.5.0...v11.5.1) (2026-10-29)
 
 ### Bug Fixes
