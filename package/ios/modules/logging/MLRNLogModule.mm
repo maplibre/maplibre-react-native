@@ -33,7 +33,6 @@
                   filePath:(nonnull NSString *)filePath
                       line:(NSUInteger)line
                    message:(nonnull NSString *)message {
-  // MapLibre Native may pass nil despite nonnull, and nil in a dictionary literal aborts
   [self emitOnLog:@{
     @"level" : level ?: @"unknown",
     @"tag" : filePath ?: @"",
