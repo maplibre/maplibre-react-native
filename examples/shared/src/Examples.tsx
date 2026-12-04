@@ -270,6 +270,7 @@ const Examples = new ExampleGroup(
 
     new ExampleGroup("Styles", [
       new ExampleItem("Style JSON Interop", MapLibreExamples.StyleJSONInterop),
+      new ExampleItem("Switch Style", MapLibreExamples.SwitchStyle),
     ]),
 
     new ExampleGroup("Annotations", [
