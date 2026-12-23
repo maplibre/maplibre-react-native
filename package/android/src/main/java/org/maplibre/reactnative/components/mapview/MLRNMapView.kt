@@ -1419,11 +1419,13 @@ open class MLRNMapView(
         lifeCycleListener =
             object : LifecycleEventListener {
                 override fun onHostResume() {
+                    onStart()
                     onResume()
                 }
 
                 override fun onHostPause() {
                     onPause()
+                    onStop()
                 }
 
                 override fun onHostDestroy() {
