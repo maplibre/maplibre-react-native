@@ -59,6 +59,8 @@ class LocationManager private constructor(
         }
     }
 
+    fun hasListeners(): Boolean = listeners.isNotEmpty()
+
     fun setMinDisplacement(minDisplacement: Float) {
         mMinDisplacement = minDisplacement
     }
