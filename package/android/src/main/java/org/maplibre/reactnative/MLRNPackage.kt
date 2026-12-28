@@ -38,37 +38,57 @@ class MLRNPackage : BaseReactPackage() {
         reactContext: ReactApplicationContext,
     ): NativeModule? {
         when (name) {
-            MLRNMapViewModule.NAME -> return MLRNMapViewModule(
-                reactContext,
-                getReactTagResolver(reactContext),
-            )
+            MLRNMapViewModule.NAME -> {
+                return MLRNMapViewModule(
+                    reactContext,
+                    getReactTagResolver(reactContext),
+                )
+            }
 
-            MLRNCameraModule.NAME -> return MLRNCameraModule(
-                reactContext,
-                getReactTagResolver(reactContext),
-            )
+            MLRNCameraModule.NAME -> {
+                return MLRNCameraModule(
+                    reactContext,
+                    getReactTagResolver(reactContext),
+                )
+            }
 
-            MLRNGeoJSONSourceModule.NAME -> return MLRNGeoJSONSourceModule(
-                reactContext,
-                getReactTagResolver(reactContext),
-            )
+            MLRNGeoJSONSourceModule.NAME -> {
+                return MLRNGeoJSONSourceModule(
+                    reactContext,
+                    getReactTagResolver(reactContext),
+                )
+            }
 
-            MLRNVectorSourceModule.NAME -> return MLRNVectorSourceModule(
-                reactContext,
-                getReactTagResolver(reactContext),
-            )
+            MLRNVectorSourceModule.NAME -> {
+                return MLRNVectorSourceModule(
+                    reactContext,
+                    getReactTagResolver(reactContext),
+                )
+            }
 
-            MLRNOfflineModule.NAME -> return MLRNOfflineModule(reactContext)
+            MLRNOfflineModule.NAME -> {
+                return MLRNOfflineModule(reactContext)
+            }
 
-            MLRNStaticMapModule.NAME -> return MLRNStaticMapModule(reactContext)
+            MLRNStaticMapModule.NAME -> {
+                return MLRNStaticMapModule(reactContext)
+            }
 
-            MLRNLocationModule.NAME -> return MLRNLocationModule(reactContext)
+            MLRNLocationModule.NAME -> {
+                return MLRNLocationModule(reactContext)
+            }
 
-            MLRNLogModule.NAME -> return MLRNLogModule(reactContext)
+            MLRNLogModule.NAME -> {
+                return MLRNLogModule(reactContext)
+            }
 
-            MLRNNetworkModule.NAME -> return MLRNNetworkModule(reactContext)
+            MLRNNetworkModule.NAME -> {
+                return MLRNNetworkModule(reactContext)
+            }
 
-            MLRNTransformRequestModule.NAME -> return MLRNTransformRequestModule(reactContext)
+            MLRNTransformRequestModule.NAME -> {
+                return MLRNTransformRequestModule(reactContext)
+            }
         }
 
         return null
