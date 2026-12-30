@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/maplibre/maplibre-gl-native-distribution",
       "state" : {
-        "revision" : "13e41ab3d77ff5113e7e5d4ee87803b1f81f5683",
-        "version" : "6.31.0"
+        "revision" : "abce5b1918a21810d28af9bb925a4f7636f026cc",
+        "version" : "7.2.0"
       }
     }
   ],
