@@ -25,7 +25,7 @@ This project consists of these parts:
 - Examples
   - [`/examples/shared`](/examples/shared): Shared code for examples
   - [`/examples/expo-app`](/examples/expo-app): Expo example app, uses new architecture
-  - [`/examples/react-native-app`](/examples/react-native-app): React Native example app, uses old architecture
+  - [`/examples/react-native-app`](/examples/react-native-app): React Native example app, uses new architecture
 
 ## Environment Setup
 
