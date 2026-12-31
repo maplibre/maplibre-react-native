@@ -1,5 +1,5 @@
 // DO NOT MODIFY
-// This file is auto-generated from scripts/src/templates/renderMLRNStyleFactory.ts
+// This file is auto-generated from scripts/src/styles/android/renderMLRNStyleFactory.ts
 package org.maplibre.reactnative.components.layer.style
 
 import org.maplibre.android.style.layers.BackgroundLayer
