@@ -85,9 +85,19 @@ jobs:
           name: ios-app
           path: ./examples/react-native-app/ios
 
+      - name: Boot Simulator
+        run: |
+          xcrun simctl bootstatus "iPhone 17 Pro" -b
+
+          # On virtualized runners the simulator's push service can't get a certificate and reconnects endlessly.
+          # This starves the runner, so Maestro's view hierarchy snapshots take longer than its assertion timeouts.
+          for action in disable bootout; do
+            xcrun simctl spawn booted launchctl "$action" user/foreground/com.apple.apsd ||
+              echo "::warning::launchctl $action failed for apsd, tests might be flaky"
+          done
+
       - name: Run Tests
         run: |
-          xcrun simctl boot "iPhone 17 Pro"
           xcrun simctl install booted ./ios/MapLibreReactNativeExample.app
           export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
           maestro test ./e2e/tests --format junit

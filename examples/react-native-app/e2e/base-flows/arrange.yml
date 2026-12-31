@@ -6,7 +6,7 @@ appId: org.maplibre.reactnative.example
 - extendedWaitUntil:
     visible:
       id: "MapLibre React Native > E2E Tests"
-    timeout: 20000
+    timeout: 60000
 
 - scrollUntilVisible:
     element:
@@ -15,12 +15,14 @@ appId: org.maplibre.reactnative.example
 - extendedWaitUntil:
     visible:
       id: "MapLibre React Native > E2E Tests > ${TEST_GROUP}"
-    timeout: 20000
+    timeout: 60000
 
 - scrollUntilVisible:
     element:
       text: "${TEST_NAME}, ›"
 - tapOn: "${TEST_NAME}, ›"
 
-- assertVisible: "${TEST_NAME}"
+- extendedWaitUntil:
+    visible: "${TEST_NAME}"
+    timeout: 60000
 - waitForAnimationToEnd
