@@ -93,3 +93,4 @@ export { CacheManagement } from "./OfflineManager/CacheManagement";
 
 // Styles
 export { StyleJSONInterop } from "./Styles/StyleJSONInterop";
+export { SwitchStyle } from "./Styles/SwitchStyle";

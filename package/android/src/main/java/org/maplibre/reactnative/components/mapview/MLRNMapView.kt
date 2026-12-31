@@ -831,6 +831,7 @@ open class MLRNMapView(
                         },
                     ) {
                         addAllSourcesToMap()
+                        addAllLayersToMap()
                     }
                 }
             }
@@ -1511,6 +1512,15 @@ open class MLRNMapView(
         for (key in sources.keys) {
             val source = sources[key]
             source!!.addToMap(this)
+        }
+    }
+
+    private fun addAllLayersToMap() {
+        for (child in children()) {
+            val feature = (child as? MapChild.FeatureChild)?.feature
+            if (feature is MLRNLayer) {
+                feature.addToMap(this)
+            }
         }
     }
 
