@@ -80,7 +80,7 @@ IDE of you choice which supports TypeScript like VSCode, WebStorm or similar.
   - Shows the library as `Pods > Development Pods > MapLibreReactNative`
   - Shows the React Native example app as `MapLibreReactNativeExample`
 - You can rebuild the React Native iOS example app directly from Xcode, when you have changed Objective-C/Swift code
-- For formatting Objective-C [`clang-format`](https://clang.llvm.org/docs/ClangFormat.html) is [configured](/package/.clang-format)
+- For formatting Objective-C [`clang-format`](https://clang.llvm.org/docs/ClangFormat.html) is [configured](/package/.clang-format), CI pins its version in [`autofix.yml`](/.github/workflows/autofix.yml)
   - Xcode 16 supports `clang-format` out of the box
   - Alternatively install via [homebrew](https://formulae.brew.sh/formula/clang-format) and run:
     `find ios -type f \( -name "*.h" -o -name "*.m" -o -name "*.mm" \) -exec clang-format -i {} +`
