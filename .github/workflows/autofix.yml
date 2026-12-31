@@ -43,8 +43,11 @@ jobs:
       - name: Format with  Prettier
         run: yarn format:prettier
 
-      - name: Install native formatters
-        run: brew install clang-format ktlint
+      - name: Install ClangFormat
+        run: brew install clang-format
+
+      - name: Setup ktlint
+        uses: ./.github/actions/setup-ktlint
 
       - name: Format with ClangFormat
         run: yarn package format:clang-format

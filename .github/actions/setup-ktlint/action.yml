@@ -1,0 +1,18 @@
+name: Setup ktlint
+description: Install a pinned version of ktlint
+
+runs:
+  using: composite
+  steps:
+    - name: Install ktlint
+      env:
+        KTLINT_VERSION: 2.0.0
+        KTLINT_SHA256: 863fb449dff3d682a28eef9d00efec86e7da80228a413a11d235eda7472478e5
+      run: |
+        mkdir -p "$RUNNER_TEMP/ktlint"
+        cd "$RUNNER_TEMP/ktlint"
+        curl -sSfL --retry 3 -o ktlint "https://github.com/ktlint/ktlint/releases/download/$KTLINT_VERSION/ktlint"
+        echo "$KTLINT_SHA256  ktlint" | sha256sum -c
+        chmod +x ktlint
+        echo "$RUNNER_TEMP/ktlint" >> "$GITHUB_PATH"
+      shell: bash
