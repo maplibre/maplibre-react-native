@@ -1,5 +1,5 @@
 // DO NOT MODIFY
-// This file is auto-generated from scripts/src/templates/renderGetStylePropertyType.ts
+// This file is auto-generated from scripts/src/styles/ts/renderGetStylePropertyType.ts
 
 import { isAndroid } from "./index";
 

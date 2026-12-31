@@ -55,8 +55,6 @@ async function runNativeFormatters() {
   );
 }
 
-const TEMPLATES_PATH = path.join(__dirname, "..", "templates");
-
 const IOS_OUTPUT_PATH = path.join(
   PACKAGE_PATH,
   "ios",
@@ -84,27 +82,27 @@ const PACKAGE_SRC_PATH = path.join(PACKAGE_PATH, "src");
 const TEMPLATE_MAPPINGS = [
   {
     render: renderMapLibreRNStyles,
-    templatePath: path.join(TEMPLATES_PATH, "renderMapLibreRNStyles.ts"),
+    templatePath: path.join(__dirname, "ts", "renderMapLibreRNStyles.ts"),
     output: path.join(PACKAGE_SRC_PATH, "types", "MapLibreRNStyles.ts"),
   },
   {
     render: renderGetStylePropertyType,
-    templatePath: path.join(TEMPLATES_PATH, "renderGetStylePropertyType.ts"),
+    templatePath: path.join(__dirname, "ts", "renderGetStylePropertyType.ts"),
     output: path.join(PACKAGE_SRC_PATH, "utils", "getStylePropertyType.ts"),
   },
   {
     render: renderMLRNStyleFactory,
-    templatePath: path.join(TEMPLATES_PATH, "renderMLRNStyleFactory.ts"),
+    templatePath: path.join(__dirname, "android", "renderMLRNStyleFactory.ts"),
     output: path.join(ANDROID_OUTPUT_PATH, "MLRNStyleFactory.kt"),
   },
   {
     render: renderMLRNStyleH,
-    templatePath: path.join(TEMPLATES_PATH, "renderMLRNStyle.ts"),
+    templatePath: path.join(__dirname, "ios", "renderMLRNStyle.ts"),
     output: path.join(IOS_OUTPUT_PATH, "MLRNStyle.h"),
   },
   {
     render: renderMLRNStyle,
-    templatePath: path.join(TEMPLATES_PATH, "renderMLRNStyle.ts"),
+    templatePath: path.join(__dirname, "ios", "renderMLRNStyle.ts"),
     output: path.join(IOS_OUTPUT_PATH, "MLRNStyle.m"),
   },
 ];
