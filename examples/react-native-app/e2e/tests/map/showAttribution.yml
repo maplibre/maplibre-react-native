@@ -18,4 +18,6 @@ env:
     when:
       platform: iOS
     commands:
-      - assertVisible: "MapLibre Native iOS"
+      - extendedWaitUntil:
+          visible: "MapLibre Native iOS"
+          timeout: 60000

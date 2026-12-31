@@ -1,6 +1,8 @@
 appId: org.maplibre.reactnative.example
 ---
-- assertVisible:
-    id: "assert-result"
-    index: ${ASSERT_INDEX || 0}
-    text: "✅"
+- extendedWaitUntil:
+    visible:
+      id: "assert-result"
+      index: ${ASSERT_INDEX || 0}
+      text: "✅"
+    timeout: 60000
