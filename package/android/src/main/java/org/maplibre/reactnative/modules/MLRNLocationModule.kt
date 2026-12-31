@@ -7,6 +7,7 @@ import androidx.annotation.RequiresPermission
 import com.facebook.react.bridge.LifecycleEventListener
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.bridge.UiThreadUtil
 import com.facebook.react.bridge.WritableMap
 import com.facebook.react.bridge.WritableNativeMap
 import org.maplibre.android.location.engine.LocationEngineCallback
@@ -27,6 +28,9 @@ class MLRNLocationModule(
     private var isEnabled = false
     private var minDisplacement = 0f
     private var isPaused = false
+
+    @Volatile
+    private var isInvalidated = false
 
     private val locationManager: LocationManager = LocationManager.getInstance(reactContext)
 
@@ -51,12 +55,34 @@ class MLRNLocationModule(
     private val onUserLocationChangeCallback: OnUserLocationChange =
         object : OnUserLocationChange {
             override fun onLocationChange(location: Location) {
+                if (isInvalidated) return
+
                 emitOnUpdate(locationToGeolocationPosition(location))
             }
         }
 
     init {
         reactContext.addLifecycleEventListener(lifecycleEventListener)
+    }
+
+    /**
+     * A JS reload replaces this module without calling `onHostDestroy`, but the shared [LocationManager] outlives it.
+     * Without removing the listener, the next location update would emit to the destroyed JS runtime and crash.
+     */
+    override fun invalidate() {
+        isInvalidated = true
+        reactApplicationContext.removeLifecycleEventListener(lifecycleEventListener)
+
+        // Location updates iterate the listeners on the main thread
+        UiThreadUtil.runOnUiThread {
+            locationManager.removeLocationListener(onUserLocationChangeCallback)
+            // The module of the reloaded app might already be listening
+            if (!locationManager.hasListeners()) {
+                locationManager.dispose()
+            }
+        }
+
+        super.invalidate()
     }
 
     @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
