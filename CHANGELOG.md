@@ -1,3 +1,10 @@
+## [11.5.3](https://github.com/maplibre/maplibre-react-native/compare/v11.5.2...v11.5.3) (2026-12-31)
+
+### Bug Fixes
+
+- **Android:** register location engine sources as kotlin.sourceDirs ([#1775](https://github.com/maplibre/maplibre-react-native/issues/1775)) ([cff83ab](https://github.com/maplibre/maplibre-react-native/commit/cff83ab7d1ac822006e3b7c2cd2f339ccbb90020))
+- **Android:** stop Map when host is paused ([#1779](https://github.com/maplibre/maplibre-react-native/issues/1779)) ([485cc07](https://github.com/maplibre/maplibre-react-native/commit/485cc079c4a392e80539f9fba5c48bf5effaf293))
+
 ## [11.5.2](https://github.com/maplibre/maplibre-react-native/compare/v11.5.1...v11.5.2) (2026-12-01)
 
 ### Bug Fixes

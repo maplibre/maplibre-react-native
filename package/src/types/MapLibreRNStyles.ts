@@ -1,5 +1,5 @@
 // DO NOT MODIFY
-// This file is auto-generated from scripts/src/templates/renderMapLibreRNStyles.ts
+// This file is auto-generated from scripts/src/styles/ts/renderMapLibreRNStyles.ts
 
 import { type ImageSourcePropType } from "react-native";
 
