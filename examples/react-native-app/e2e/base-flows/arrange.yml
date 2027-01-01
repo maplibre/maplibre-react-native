@@ -1,28 +1,32 @@
 appId: org.maplibre.reactnative.example
 ---
-- launchApp
+# The iOS simulator sometimes launches the app to a black screen that ignores taps, only a relaunch recovers
+- retry:
+    maxRetries: 2
+    commands:
+      - launchApp
 
-- tapOn: "E2E Tests, ›"
-- extendedWaitUntil:
-    visible:
-      id: "MapLibre React Native > E2E Tests"
-    timeout: 60000
+      - tapOn: "E2E Tests, ›"
+      - extendedWaitUntil:
+          visible:
+            id: "MapLibre React Native > E2E Tests"
+          timeout: 60000
 
-- scrollUntilVisible:
-    element:
-      text: "${TEST_GROUP}, ›"
-- tapOn: "${TEST_GROUP}, ›"
-- extendedWaitUntil:
-    visible:
-      id: "MapLibre React Native > E2E Tests > ${TEST_GROUP}"
-    timeout: 60000
+      - scrollUntilVisible:
+          element:
+            text: "${TEST_GROUP}, ›"
+      - tapOn: "${TEST_GROUP}, ›"
+      - extendedWaitUntil:
+          visible:
+            id: "MapLibre React Native > E2E Tests > ${TEST_GROUP}"
+          timeout: 60000
 
-- scrollUntilVisible:
-    element:
-      text: "${TEST_NAME}, ›"
-- tapOn: "${TEST_NAME}, ›"
+      - scrollUntilVisible:
+          element:
+            text: "${TEST_NAME}, ›"
+      - tapOn: "${TEST_NAME}, ›"
 
-- extendedWaitUntil:
-    visible: "${TEST_NAME}"
-    timeout: 60000
+      - extendedWaitUntil:
+          visible: "${TEST_NAME}"
+          timeout: 60000
 - waitForAnimationToEnd
