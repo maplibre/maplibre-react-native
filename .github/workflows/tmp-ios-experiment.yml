@@ -72,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 86e19979
+          ref: 86e199797dfb0fb869db13fd9835daf53e488209
       - uses: Homebrew/actions/setup-homebrew@main
       - run: |
           brew tap mobile-dev-inc/tap
