@@ -17,7 +17,7 @@ This package wraps MapLibre Native for Android and iOS, these are the currently 
     </dd>
     <dt>iOS</dt>
     <dd>
-      <a href="https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.31.0">6.31.0</a>
+      <a href="https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.2.0">7.2.0</a>
     </dd>
 </dl>
 
@@ -30,6 +30,8 @@ This package wraps MapLibre Native for Android and iOS, these are the currently 
   <dd>From v11 onwards only the new architecture is supported</dd>
   <dt>Android API Level</dt>
   <dd>≥ 23</dd>
+  <dt>iOS Deployment Target</dt>
+  <dd>≥ 15.5</dd>
   <dt>Map Style/Tiles</dt>
   <dd>
     <ul>
