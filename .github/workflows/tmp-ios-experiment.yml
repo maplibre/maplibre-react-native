@@ -1,0 +1,166 @@
+name: Temporary iOS E2E Experiment
+on:
+  push:
+    branches: [ci/tmp-ios-e2e-experiment]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-ios:
+    name: Build
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: ./examples/react-native-app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Cache Cocoapods
+        uses: actions/cache@v6
+        id: cocoapods-cache
+        with:
+          path: ./examples/react-native-app/ios/Pods
+          key: cocoapods-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ hashFiles('**/package.json', '!node_modules/**') }}
+          restore-keys: |
+            cocoapods-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+            cocoapods-${{ runner.os }}
+
+      - name: Install Cocoapods
+        run: yarn ios:pod-install
+
+      - name: Cache Build
+        uses: actions/cache@v6
+        id: ios-build-cache
+        with:
+          path: ./examples/react-native-app/ios/build
+          key: ios-build-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ hashFiles('**/package.json', '!node_modules/**') }}-${{ hashFiles('package/MapLibreReactNative.podspec') }}-${{ hashFiles('package/src/**') }}-${{ hashFiles('package/ios/**') }}-${{ hashFiles('examples/shared/**', '!node_modules/**') }}
+          restore-keys: |
+            ios-build-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+            ios-build-${{ runner.os }}
+
+      - name: Build
+        if: steps.ios-build-cache.outputs.cache-hit != 'true'
+        # Like `react-native build-ios --mode Release` but adapted for simulators
+        run: xcodebuild -workspace ios/MapLibreReactNativeExample.xcworkspace -scheme MapLibreReactNativeExample -configuration Release -sdk iphonesimulator -derivedDataPath ios/build
+
+      - name: Upload App
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-app
+          # `.app` is a directory, so we have to archive one level above
+          path: |
+            ./examples/react-native-app/ios/build/Build/Products/Release-iphonesimulator
+            !./examples/react-native-app/ios/build/Build/Products/Release-iphonesimulator/**
+            ./examples/react-native-app/ios/build/Build/Products/Release-iphonesimulator/MapLibreReactNativeExample.app
+
+  main:
+    name: main ${{ matrix.n }}
+    runs-on: macos-26
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        n: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: ./examples/react-native-app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 86e19979
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: |
+          brew tap mobile-dev-inc/tap
+          brew install mobile-dev-inc/tap/maestro
+      - uses: actions/download-artifact@v8
+        with:
+          name: ios-app
+          path: ./examples/react-native-app/ios
+          run-id: 53058225245
+          github-token: ${{ github.token }}
+      - name: Boot Simulator
+        run: |
+          xcrun simctl bootstatus "iPhone 17 Pro" -b
+          for action in disable bootout; do
+            xcrun simctl spawn booted launchctl "$action" user/foreground/com.apple.apsd || echo "::warning::apsd $action failed"
+          done
+      - name: Run Tests
+        run: |
+          xcrun simctl install booted ./ios/MapLibreReactNativeExample.app
+          export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
+          for i in 1 2 3; do
+            echo "ITERATION $i"
+            maestro test ./e2e/tests --format junit || echo "ITERATION_FAILED $i"
+          done
+          echo "RETRIES $(cat ~/.maestro/tests/*/maestro.log | grep -c 'failed for retry command' || true)"
+          cat ~/.maestro/tests/*/maestro.log | grep 'failed for retry command' -A1 | cut -c1-300 || true
+          sleep 20
+          echo "CRASHES $(ls ~/Library/Logs/DiagnosticReports | grep -c MapLibreReactNativeExample || true)"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: report-main-${{ matrix.n }}
+          include-hidden-files: true
+          path: |
+            ~/.maestro/tests/**/*
+            !~/.maestro/tests/**/device-simulator.log
+            !~/.maestro/tests/**/device-xctest.log
+            ~/Library/Logs/DiagnosticReports/MapLibreReactNativeExample*
+  new:
+    name: new ${{ matrix.n }}
+    needs: [build-ios]
+    runs-on: macos-26
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        n: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: ./examples/react-native-app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: |
+          brew tap mobile-dev-inc/tap
+          brew install mobile-dev-inc/tap/maestro
+      - uses: actions/download-artifact@v8
+        with:
+          name: ios-app
+          path: ./examples/react-native-app/ios
+      - name: Boot Simulator
+        run: |
+          xcrun simctl bootstatus "iPhone 17 Pro" -b
+          for action in disable bootout; do
+            xcrun simctl spawn booted launchctl "$action" user/foreground/com.apple.apsd || echo "::warning::apsd $action failed"
+          done
+      - name: Run Tests
+        run: |
+          xcrun simctl install booted ./ios/MapLibreReactNativeExample.app
+          export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
+          for i in 1 2 3; do
+            echo "ITERATION $i"
+            maestro test ./e2e/tests --format junit || echo "ITERATION_FAILED $i"
+          done
+          echo "RETRIES $(cat ~/.maestro/tests/*/maestro.log | grep -c 'failed for retry command' || true)"
+          cat ~/.maestro/tests/*/maestro.log | grep 'failed for retry command' -A1 | cut -c1-300 || true
+          sleep 20
+          echo "CRASHES $(ls ~/Library/Logs/DiagnosticReports | grep -c MapLibreReactNativeExample || true)"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: report-new-${{ matrix.n }}
+          include-hidden-files: true
+          path: |
+            ~/.maestro/tests/**/*
+            !~/.maestro/tests/**/device-simulator.log
+            !~/.maestro/tests/**/device-xctest.log
+            ~/Library/Logs/DiagnosticReports/MapLibreReactNativeExample*
